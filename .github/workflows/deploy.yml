@@ -29,15 +29,17 @@ jobs:
           
 
       - name: Install dependencies
+        working-directory: "level devil"
         run: npm install
 
       - name: Build game
+        working-directory: "level devil"
         run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: "level devil/dist"
 
   deploy:
     environment:
